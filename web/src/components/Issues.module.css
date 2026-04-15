@@ -1,0 +1,110 @@
+.issuesSection {
+  background: var(--white);
+  padding: 90px 5%;
+}
+
+.issuesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 48px;
+}
+
+.issueCard {
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1.5px solid var(--gray-200);
+  transition: transform 0.25s, box-shadow 0.25s;
+  background: white;
+}
+.issueCard:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.1);
+}
+
+.issueImg {
+  height: 180px;
+  background: var(--gray-200);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gray-500);
+  font-size: 0.8rem;
+  font-family: 'Poppins', sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+.imgLabel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.imgIcon { font-size: 2.5rem; }
+
+.issueTag {
+  position: absolute;
+  top: 12px; left: 12px;
+  background: white;
+  border-radius: 20px;
+  padding: 3px 12px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.tagPending  { color: var(--orange); }
+.tagProgress { color: #D4860A; }
+.tagResolved { color: var(--green); }
+
+.issueBody { padding: 18px 20px 20px; }
+
+.issueTitle {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+.issueMeta {
+  font-size: 0.78rem;
+  color: var(--gray-500);
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.issueMeta span { display: flex; align-items: center; gap: 4px; }
+
+.issueProgress { margin-top: 14px; }
+
+.progressBar {
+  height: 5px;
+  background: var(--gray-200);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: 10px;
+}
+
+.fillOrange { background: var(--orange); }
+.fillYellow { background: #F0A500; }
+.fillGreen  { background: var(--green); }
+
+.progressLabel {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  color: var(--gray-500);
+  margin-top: 4px;
+}
+
+@media (max-width: 900px) {
+  .issuesGrid { grid-template-columns: 1fr; }
+}

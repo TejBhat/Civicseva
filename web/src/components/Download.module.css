@@ -1,0 +1,77 @@
+.downloadSection {
+  background: var(--white);
+  text-align: center;
+  padding: 90px 5%;
+}
+
+.downloadCard {
+  background: linear-gradient(135deg, var(--orange-lt), var(--green-lt));
+  border: 1.5px solid var(--gray-200);
+  border-radius: 28px;
+  padding: 64px 40px;
+  max-width: 700px;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.downloadCard::before {
+  content: '🇮🇳';
+  position: absolute;
+  top: -10px; right: 24px;
+  font-size: 5rem;
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+.downloadCard h2 {
+  font-family: 'Yatra One', cursive;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  color: var(--navy);
+  margin-bottom: 14px;
+}
+
+.downloadCard p {
+  color: var(--gray-500);
+  font-size: 1rem;
+  line-height: 1.7;
+  margin-bottom: 36px;
+}
+
+.storeButtons {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.storeBtn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--navy);
+  color: white;
+  padding: 14px 24px;
+  border-radius: 14px;
+  text-decoration: none;
+  transition: transform 0.2s, background 0.2s;
+}
+.storeBtn:hover {
+  transform: translateY(-3px);
+  background: var(--orange);
+}
+
+.sIcon { font-size: 1.6rem; }
+
+.sText { text-align: left; }
+
+.sSub {
+  font-size: 0.65rem;
+  opacity: 0.7;
+}
+
+.sName {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+}

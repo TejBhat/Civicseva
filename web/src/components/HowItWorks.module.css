@@ -1,0 +1,45 @@
+.howItWorks { background: var(--off-white); padding: 90px 5%; }
+.center { text-align: center; margin-bottom: 56px; }
+
+.sectionLabel {
+  font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 1.5px; color: var(--orange); margin-bottom: 12px; display: block;
+}
+
+.sectionTitle { font-family: 'Yatra One', cursive; font-size: 2.6rem; color: var(--navy); }
+.sectionSub { font-size: 1rem; color: var(--gray-500); max-width: 540px; margin: 14px auto 0; }
+
+.steps {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+  position: relative;
+}
+
+/* Dashed connector line */
+.steps::before {
+  content: ''; position: absolute; top: 36px; left: 15%; right: 15%;
+  height: 2px; background: repeating-linear-gradient(90deg, var(--orange-md) 0, var(--orange-md) 12px, transparent 12px, transparent 24px);
+  z-index: 0;
+}
+
+.step {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  position: relative; z-index: 1;
+}
+
+.stepNum {
+  width: 72px; height: 72px; border-radius: 50%; background: white;
+  border: 2px solid var(--orange-md); display: flex; align-items: center;
+  justify-content: center; font-size: 1.6rem; font-weight: 700;
+  color: var(--orange); margin-bottom: 20px;
+}
+
+.step:nth-child(even) .stepNum { border-color: var(--green-md); color: var(--green); }
+
+.stepIcon { font-size: 1.8rem; margin-bottom: 8px; }
+.step h3 { font-family: 'Poppins', sans-serif; font-size: 1rem; color: var(--navy); margin-bottom: 8px; }
+.step p { font-size: 0.85rem; color: var(--gray-500); line-height: 1.6; }
+
+@media (max-width: 900px) {
+  .steps { grid-template-columns: 1fr 1fr; }
+  .steps::before { display: none; }
+}

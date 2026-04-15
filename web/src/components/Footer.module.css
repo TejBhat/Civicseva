@@ -1,0 +1,71 @@
+.footer {
+  background: var(--navy);
+  color: rgba(255,255,255,0.7);
+  padding: 48px 5% 32px;
+}
+
+.tricolorBar {
+  height: 4px;
+  background: linear-gradient(90deg, #FF9933 33%, white 33% 66%, #138808 66%);
+  border-radius: 2px;
+  margin-bottom: 32px;
+}
+
+.footerGrid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px;
+  margin-bottom: 40px;
+}
+
+.footerBrand .brandName {
+  font-family: 'Yatra One', cursive;
+  font-size: 1.5rem;
+  color: white;
+  margin-bottom: 10px;
+}
+.footerBrand .brandName span { color: var(--orange-md); }
+
+.footerBrand p {
+  font-size: 0.83rem;
+  line-height: 1.7;
+  max-width: 260px;
+}
+
+.footerCol h4 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: white;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.footerCol a {
+  display: block;
+  color: rgba(255,255,255,0.6);
+  text-decoration: none;
+  font-size: 0.83rem;
+  margin-bottom: 10px;
+  transition: color 0.2s;
+}
+.footerCol a:hover { color: var(--orange-md); }
+
+.footerBottom {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (max-width: 900px) {
+  .footerGrid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .footerGrid { grid-template-columns: 1fr; }
+}

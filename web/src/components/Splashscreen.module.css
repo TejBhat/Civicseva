@@ -1,0 +1,63 @@
+.splashWrapper {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100vh;
+  background: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.content {
+  text-align: center;
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+.logoIcon {
+  font-size: 4rem;
+  margin-bottom: 20px;
+}
+
+.title {
+  font-family: 'Yatra One', cursive;
+  font-size: 3.5rem;
+  color: white;
+  margin-bottom: 10px;
+}
+
+.title span {
+  color: var(--orange);
+}
+
+.motto {
+  font-family: 'Poppins', sans-serif;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+}
+
+.loaderBar {
+  width: 200px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 30px auto 0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress {
+  width: 0%;
+  height: 100%;
+  background: var(--orange);
+  animation: load 2.5s ease-in-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes load {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}

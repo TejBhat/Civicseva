@@ -1,0 +1,76 @@
+.impactSection {
+  background: linear-gradient(135deg, var(--navy) 0%, #1e3a5f 100%);
+  color: white;
+  padding: 90px 5%;
+}
+
+.sectionLabel {
+  display: inline-block;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--orange-md);
+  margin-bottom: 12px;
+}
+
+.sectionTitle {
+  font-family: 'Yatra One', cursive;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  color: white;
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+
+.sectionSub {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.7;
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+.impactGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 56px;
+}
+
+.impactCard {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 16px;
+  padding: 28px 20px;
+  text-align: center;
+  transition: background 0.25s;
+}
+.impactCard:hover { background: rgba(255,255,255,0.1); }
+
+.impactIcon {
+  font-size: 2.2rem;
+  margin-bottom: 12px;
+}
+
+.impactNum {
+  font-family: 'Poppins', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.orange { color: var(--orange-md); }
+.green  { color: var(--green-md); }
+
+.impactCard p {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .impactGrid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .impactGrid { grid-template-columns: 1fr; }
+}
