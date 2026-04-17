@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import Colors from '../../constants/colors';
+import Ionicons from '@expo/vector-icons/Ionicons';
 
 const OTP_LENGTH = 6;
 const RESEND_TIMER = 30;
@@ -178,7 +179,7 @@ export default function OtpScreen() {
         <View style={styles.decorCircle1} />
         <View style={styles.decorCircle2} />
         <TouchableOpacity style={styles.backBtn} onPress={() => router.back()}>
-          <Text style={styles.backArrow}>←</Text>
+          <Ionicons name="arrow-back-outline" size={24} color="black" />
         </TouchableOpacity>
         <View style={styles.decorIcon}>
           <Text style={styles.decorIconText}>📨</Text>

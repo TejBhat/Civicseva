@@ -171,7 +171,7 @@ export default function WelcomeScreen() {
             {activeIndex === slides.length - 1 ? 'Get Started' : 'Next'}
           </Text>
           <Text style={styles.nextArrow}>
-            {activeIndex === slides.length - 1 ? '🚀' : '→'}
+            {activeIndex === slides.length - 1 ? '' : '→'}
           </Text>
         </TouchableOpacity>
 
@@ -363,7 +363,7 @@ const styles = StyleSheet.create({
   },
   nextBtnText: {
     color: Colors.white,
-    fontSize: 16,
+    fontSize: 18,
     fontWeight: '700',
     letterSpacing: 0.3,
   },

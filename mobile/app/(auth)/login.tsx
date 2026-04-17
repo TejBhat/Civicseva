@@ -14,6 +14,7 @@ import {
 } from 'react-native';
 import { router } from 'expo-router';
 import Colors from '../../constants/colors';
+import Ionicons from '@expo/vector-icons/Ionicons';
 
 const { width } = Dimensions.get('window');
 
@@ -80,7 +81,7 @@ export default function LoginScreen() {
 
           {/* Back button */}
           <TouchableOpacity style={styles.backBtn} onPress={() => router.back()}>
-            <Text style={styles.backArrow}>←</Text>
+            <Ionicons name="arrow-back-outline" size={24} color="black" />
           </TouchableOpacity>
         </View>
 
@@ -129,7 +130,7 @@ export default function LoginScreen() {
             <View style={styles.inputDivider} />
             <TextInput
               style={styles.input}
-              placeholder="98765 43210"
+              placeholder=""
               placeholderTextColor={Colors.gray400}
               keyboardType="number-pad"
               value={phone}
@@ -166,7 +167,7 @@ export default function LoginScreen() {
             activeOpacity={0.85}
           >
             <Text style={styles.otpBtnText}>Send OTP</Text>
-            <Text style={styles.otpBtnIcon}>📨</Text>
+            <Text style={styles.otpBtnIcon}></Text>
           </TouchableOpacity>
 
           {/* Terms */}
@@ -252,11 +253,7 @@ const styles = StyleSheet.create({
     shadowRadius: 8,
     elevation: 3,
   },
-  backArrow: {
-    fontSize: 20,
-    color: Colors.gray800,
-  },
-
+  
   content: {
     paddingHorizontal: 24,
   },
@@ -422,7 +419,7 @@ const styles = StyleSheet.create({
   },
   otpBtnText: {
     color: Colors.white,
-    fontSize: 16,
+    fontSize: 18,
     fontWeight: '700',
     letterSpacing: 0.3,
   },
