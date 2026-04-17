@@ -105,9 +105,9 @@ export default function HomeScreen() {
         {/* ── Stats row ── */}
         <View style={styles.statsRow}>
           {[
-            { label: 'Open',     num: '48',  color: Colors.orange, emoji: '🔴' },
-            { label: 'Progress', num: '12',  color: '#D4860A',     emoji: '🟡' },
-            { label: 'Resolved', num: '186', color: Colors.green,  emoji: '🟢' },
+            { label: 'Open',     num: '0',  color: Colors.orange, emoji: '🔴' },
+            { label: 'Progress', num: '0',  color: '#D4860A',     emoji: '🟡' },
+            { label: 'Resolved', num: '0', color: Colors.green,  emoji: '🟢' },
           ].map((s) => (
             <View key={s.label} style={styles.statCard}>
               <Text style={styles.statEmoji}>{s.emoji}</Text>
