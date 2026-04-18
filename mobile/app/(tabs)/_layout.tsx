@@ -1,76 +1,73 @@
 import { Tabs } from 'expo-router';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet, Platform } from 'react-native';
 import Colors from '../../constants/colors';
-
-function TabIcon({
-  emoji,
-  label,
-  focused,
-  accent = Colors.orange,
-}: {
-  emoji: string;
-  label: string;
-  focused: boolean;
-  accent?: string;
-}) {
-  return (
-    <View style={[styles.tabItem, focused && { }]}>
-      <View style={[styles.iconWrap, focused && { backgroundColor: accent + '18' }]}>
-        <Text style={styles.emoji}>{emoji}</Text>
-      </View>
-      <Text style={[styles.tabLabel, { color: focused ? accent : Colors.gray400 }]}>
-        {label}
-      </Text>
-    </View>
-  );
-}
 
 export default function TabsLayout() {
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarShowLabel: false,
+
+        // Let Expo render labels natively — we style them below
+        tabBarShowLabel: true,
+        tabBarActiveTintColor: Colors.orange,
+        tabBarInactiveTintColor: Colors.gray400,
+
+        tabBarLabelStyle: styles.label,
+
         tabBarStyle: styles.tabBar,
+
+        // This is the key: zero out internal padding so icons sit centered
+        tabBarItemStyle: styles.item,
       }}
     >
       <Tabs.Screen
         name="index"
         options={{
+          title: 'Home',
           tabBarIcon: ({ focused }) => (
-            <TabIcon emoji="🏠" label="Home" focused={focused} accent={Colors.orange} />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="report"
-        options={{
-          tabBarIcon: ({ focused }) => (
-            <View style={styles.reportBtnWrap}>
-              <View style={styles.reportBtn}>
-                <Text style={styles.reportBtnText}>📸</Text>
-              </View>
-              <Text style={[styles.tabLabel, { color: focused ? Colors.orange : Colors.gray400 }]}>
-                Report
-              </Text>
+            <View style={[styles.iconBox, focused && { backgroundColor: Colors.orange + '18' }]}>
+              <Text style={styles.iconText}>🏠</Text>
             </View>
           ),
         }}
       />
+
       <Tabs.Screen
-        name="my-issues"
+        name="report"
         options={{
+          title: 'Report',
           tabBarIcon: ({ focused }) => (
-            <TabIcon emoji="📋" label="My Issues" focused={focused} accent={Colors.green} />
+            <View style={[styles.reportBox, focused && { backgroundColor: Colors.orange + '18' }]}>
+              <Text style={styles.reportIcon}>📸</Text>
+            </View>
           ),
         }}
       />
+
+      <Tabs.Screen
+        name="my-issues"
+        options={{
+          title: 'My Issues',
+          tabBarIcon: ({ focused }) => (
+            <View style={[styles.iconBox, focused && { backgroundColor: Colors.green + '18' }]}>
+              <Text style={styles.iconText}>📋</Text>
+            </View>
+          ),
+          tabBarActiveTintColor: Colors.green,
+        }}
+      />
+
       <Tabs.Screen
         name="profile"
         options={{
+          title: 'Profile',
           tabBarIcon: ({ focused }) => (
-            <TabIcon emoji="👤" label="Profile" focused={focused} accent={Colors.navy} />
+            <View style={[styles.iconBox, focused && { backgroundColor: Colors.navy + '18' }]}>
+              <Text style={styles.iconText}>👤</Text>
+            </View>
           ),
+          tabBarActiveTintColor: Colors.navy,
         }}
       />
     </Tabs>
@@ -81,62 +78,68 @@ const styles = StyleSheet.create({
   tabBar: {
     position: 'absolute',
     bottom: 20,
-    left: 20,
-    right: 20,
-    height: 72,
-    borderRadius: 24,
+    left: 16,
+    right: 16,
+    height: 64,
+    borderRadius: 20,
     backgroundColor: Colors.white,
     borderTopWidth: 0,
+
+    // iOS shadow
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.12,
-    shadowRadius: 24,
-    elevation: 16,
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.1,
+    shadowRadius: 18,
+
+    // Android shadow
+    elevation: 14,
+
+    // Remove default Expo padding so items sit flush
+    paddingTop: 0,
     paddingBottom: 0,
   },
-  tabItem: {
-    alignItems: 'center',
+
+  // Each tab slot
+  item: {
+    height: 64,
+    paddingTop: 6,
+    paddingBottom: 4,
     justifyContent: 'center',
-    gap: 3,
-    paddingTop: 4,
-  },
-  iconWrap: {
-    width: 40,
-    height: 36,
-    borderRadius: 12,
     alignItems: 'center',
-    justifyContent: 'center',
-  },
-  emoji: {
-    fontSize: 20,
-  },
-  tabLabel: {
-    fontSize: 10,
-    fontWeight: '600',
-    letterSpacing: 0.2,
+    flexDirection: 'column',
   },
 
-  // Center report button
-  reportBtnWrap: {
+  // Label rendered by Expo natively — just size/weight
+  label: {
+    fontSize: 10,
+    fontWeight: '600',
+    marginTop: 2,
+    includeFontPadding: false,
+  },
+
+  // Standard icon container
+  iconBox: {
+    width: 36,
+    height: 28,
+    borderRadius: 9,
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 3,
-    marginTop: -20,
   },
-  reportBtn: {
-    width: 52,
-    height: 52,
-    borderRadius: 18,
-    backgroundColor: Colors.orange,
+  iconText: {
+    fontSize: 18,
+    lineHeight: 22,
+  },
+
+  // Report button — slightly elevated feel
+  reportBox: {
+    width: 36,
+    height: 28,
+    borderRadius: 9,
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: Colors.orange,
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.4,
-    shadowRadius: 12,
-    elevation: 10,
   },
-  reportBtnText: {
-    fontSize: 24,
+  reportIcon: {
+    fontSize: 20,
+    lineHeight: 24,
   },
 });
