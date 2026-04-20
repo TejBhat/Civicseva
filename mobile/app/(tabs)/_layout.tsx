@@ -1,6 +1,10 @@
 import { Tabs } from 'expo-router';
 import { View, Text, StyleSheet, Platform } from 'react-native';
 import Colors from '../../constants/colors';
+import FontAwesome from '@expo/vector-icons/FontAwesome';
+import MaterialIcons from '@expo/vector-icons/MaterialIcons';
+import Entypo from '@expo/vector-icons/Entypo';
+import Foundation from '@expo/vector-icons/Foundation';
 
 export default function TabsLayout() {
   return (
@@ -27,7 +31,7 @@ export default function TabsLayout() {
           title: 'Home',
           tabBarIcon: ({ focused }) => (
             <View style={[styles.iconBox, focused && { backgroundColor: Colors.orange + '18' }]}>
-              <Text style={styles.iconText}>🏠</Text>
+             <FontAwesome name="home" size={26} color="black" />
             </View>
           ),
         }}
@@ -39,7 +43,7 @@ export default function TabsLayout() {
           title: 'Report',
           tabBarIcon: ({ focused }) => (
             <View style={[styles.reportBox, focused && { backgroundColor: Colors.orange + '18' }]}>
-              <Text style={styles.reportIcon}>📸</Text>
+              <Entypo name="camera" size={24} color="black" />
             </View>
           ),
         }}
@@ -51,7 +55,7 @@ export default function TabsLayout() {
           title: 'My Issues',
           tabBarIcon: ({ focused }) => (
             <View style={[styles.iconBox, focused && { backgroundColor: Colors.green + '18' }]}>
-              <Text style={styles.iconText}>📋</Text>
+              <MaterialIcons name="report" size={26} color="black" />
             </View>
           ),
           tabBarActiveTintColor: Colors.green,
@@ -64,7 +68,7 @@ export default function TabsLayout() {
           title: 'Profile',
           tabBarIcon: ({ focused }) => (
             <View style={[styles.iconBox, focused && { backgroundColor: Colors.navy + '18' }]}>
-              <Text style={styles.iconText}>👤</Text>
+              <Foundation name="torso" size={27} color="black" />
             </View>
           ),
           tabBarActiveTintColor: Colors.navy,
