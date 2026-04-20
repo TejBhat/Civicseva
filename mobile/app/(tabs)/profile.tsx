@@ -13,8 +13,8 @@ import { router } from 'expo-router';
 import Colors from '../../constants/colors';
 
 const USER = {
-  name: 'Arjun Sharma',
-  phone: '+91 98765 43210',
+  name: 'Tej M Bhat',
+  phone: '+91 9148903146',
   city: 'Bengaluru, Karnataka',
   joined: 'March 2025',
   avatar: '👤',
