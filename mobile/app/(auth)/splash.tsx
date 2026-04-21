@@ -13,114 +13,60 @@ import Colors from '../../constants/colors';
 const { width, height } = Dimensions.get('window');
 
 export default function SplashScreen() {
-  const logoScale = useRef(new Animated.Value(0.4)).current;
+  const logoScale   = useRef(new Animated.Value(0.3)).current;
   const logoOpacity = useRef(new Animated.Value(0)).current;
   const titleOpacity = useRef(new Animated.Value(0)).current;
-  const titleY = useRef(new Animated.Value(20)).current;
+  const titleY       = useRef(new Animated.Value(16)).current;
   const taglineOpacity = useRef(new Animated.Value(0)).current;
-  const ringScale1 = useRef(new Animated.Value(0)).current;
-  const ringScale2 = useRef(new Animated.Value(0)).current;
-  const ringOpacity1 = useRef(new Animated.Value(0)).current;
-  const ringOpacity2 = useRef(new Animated.Value(0)).current;
-  const barWidth = useRef(new Animated.Value(0)).current;
+  const barWidth     = useRef(new Animated.Value(0)).current;
+  const bottomOpacity = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
     StatusBar.setBarStyle('light-content');
 
-    // Ripple rings
-    Animated.sequence([
-      Animated.delay(200),
-      Animated.parallel([
-        Animated.timing(ringScale1, {
-          toValue: 1,
-          duration: 700,
-          useNativeDriver: true,
-        }),
-        Animated.timing(ringOpacity1, {
-          toValue: 1,
-          duration: 300,
-          useNativeDriver: true,
-        }),
-      ]),
-    ]).start();
-
-    Animated.sequence([
-      Animated.delay(450),
-      Animated.parallel([
-        Animated.timing(ringScale2, {
-          toValue: 1,
-          duration: 700,
-          useNativeDriver: true,
-        }),
-        Animated.timing(ringOpacity2, {
-          toValue: 1,
-          duration: 300,
-          useNativeDriver: true,
-        }),
-      ]),
-    ]).start();
-
-    // Logo pop
+    // 1. Logo pops in
     Animated.sequence([
       Animated.delay(300),
-      Animated.spring(logoScale, {
-        toValue: 1,
-        friction: 5,
-        tension: 60,
-        useNativeDriver: true,
-      }),
-    ]).start();
-
-    Animated.sequence([
-      Animated.delay(300),
-      Animated.timing(logoOpacity, {
-        toValue: 1,
-        duration: 300,
-        useNativeDriver: true,
-      }),
-    ]).start();
-
-    // Title slide up
-    Animated.sequence([
-      Animated.delay(700),
       Animated.parallel([
-        Animated.timing(titleOpacity, {
-          toValue: 1,
-          duration: 400,
-          useNativeDriver: true,
-        }),
-        Animated.timing(titleY, {
-          toValue: 0,
-          duration: 400,
-          useNativeDriver: true,
-        }),
+        Animated.timing(logoOpacity, { toValue: 1, duration: 250, useNativeDriver: true }),
+        Animated.spring(logoScale,   { toValue: 1, friction: 5, tension: 60, useNativeDriver: true }),
       ]),
     ]).start();
 
-    // Tagline fade
+    // 2. Brand name slides up
+    Animated.sequence([
+      Animated.delay(650),
+      Animated.parallel([
+        Animated.timing(titleOpacity, { toValue: 1, duration: 350, useNativeDriver: true }),
+        Animated.timing(titleY,       { toValue: 0, duration: 350, useNativeDriver: true }),
+      ]),
+    ]).start();
+
+    // 3. Tagline fades in
+    Animated.sequence([
+      Animated.delay(900),
+      Animated.timing(taglineOpacity, { toValue: 1, duration: 350, useNativeDriver: true }),
+    ]).start();
+
+    // 4. Bottom section fades in
     Animated.sequence([
       Animated.delay(1000),
-      Animated.timing(taglineOpacity, {
-        toValue: 1,
-        duration: 500,
-        useNativeDriver: true,
-      }),
+      Animated.timing(bottomOpacity, { toValue: 1, duration: 400, useNativeDriver: true }),
     ]).start();
 
-    // Loading bar
+    // 5. Loading bar fills
     Animated.sequence([
-      Animated.delay(1200),
+      Animated.delay(1100),
       Animated.timing(barWidth, {
-        toValue: width * 0.5,
-        duration: 1400,
+        toValue: width * 0.44,
+        duration: 1600,
         useNativeDriver: false,
       }),
     ]).start();
 
-    // Navigate after animation
     const timer = setTimeout(() => {
       router.replace('/(auth)/welcome');
-    }, 3000);
+    }, 3200);
 
     return () => clearTimeout(timer);
   }, []);
@@ -129,78 +75,60 @@ export default function SplashScreen() {
     <View style={styles.container}>
       <StatusBar barStyle="light-content" backgroundColor={Colors.navy} />
 
-      {/* Background gradient layers */}
-      <View style={styles.bgTop} />
-      <View style={styles.bgBottom} />
+      {/* ── Decorative background blobs ── */}
+      <View style={styles.blobTopRight} />
+      <View style={styles.blobBottomLeft} />
 
-      {/* Decorative corner accents */}
+      {/* ── Corner brackets ── */}
       <View style={[styles.corner, styles.cornerTL]} />
       <View style={[styles.corner, styles.cornerBR]} />
 
-      {/* Ripple rings */}
-      <Animated.View
-        style={[
-          styles.ring,
-          {
-            transform: [{ scale: ringScale1 }],
-            opacity: ringOpacity1,
-          },
-        ]}
-      />
-      <Animated.View
-        style={[
-          styles.ring,
-          styles.ring2,
-          {
-            transform: [{ scale: ringScale2 }],
-            opacity: ringOpacity2,
-          },
-        ]}
-      />
+      {/* ── Centered content column ── */}
+      <View style={styles.centerCol}>
 
-      {/* Logo */}
-      <Animated.View
-        style={[
-          styles.logoWrap,
-          {
-            opacity: logoOpacity,
-            transform: [{ scale: logoScale }],
-          },
-        ]}
-      >
-        <View style={styles.logoOuter}>
-          <View style={styles.logoInner}>
-            <Text style={styles.logoEmoji}>🏛️</Text>
+        {/* Logo block */}
+        <Animated.View style={[styles.logoWrap, { opacity: logoOpacity, transform: [{ scale: logoScale }] }]}>
+          {/* Outer glow ring */}
+          <View style={styles.logoGlow} />
+          {/* Icon box */}
+          <View style={styles.logoBox}>
+            <View style={styles.logoInner}>
+              <Text style={styles.logoEmoji}>🏛️</Text>
+            </View>
           </View>
-        </View>
-      </Animated.View>
+        </Animated.View>
 
-      {/* Title */}
-      <Animated.View
-        style={{
-          opacity: titleOpacity,
-          transform: [{ translateY: titleY }],
-          alignItems: 'center',
-          marginTop: 28,
-        }}
-      >
-        <Text style={styles.brandName}>
-          Civic<Text style={styles.brandAccent}>Seva</Text>
-        </Text>
-      </Animated.View>
+        {/* Brand name */}
+        <Animated.View style={{ opacity: titleOpacity, transform: [{ translateY: titleY }], alignItems: 'center', marginTop: 28 }}>
+          <Text style={styles.brandName}>
+            Civic<Text style={styles.brandAccent}>Seva</Text>
+          </Text>
+        </Animated.View>
 
-      {/* Tagline */}
-      <Animated.Text style={[styles.tagline, { opacity: taglineOpacity }]}>
-        Serving the community by{'\n'}improving civic issues
-      </Animated.Text>
+        {/* Tagline */}
+        <Animated.Text style={[styles.tagline, { opacity: taglineOpacity }]}>
+          Serving the community by{'\n'}improving civic issues
+        </Animated.Text>
 
-      {/* Loading bar */}
-      <View style={styles.barTrack}>
-        <Animated.View style={[styles.barFill, { width: barWidth }]} />
+        {/* Tricolor divider */}
+        <Animated.View style={[styles.tricolor, { opacity: taglineOpacity }]}>
+          <View style={[styles.triSlice, { backgroundColor: '#FF9933' }]} />
+          <View style={[styles.triSlice, { backgroundColor: '#FFFFFF', opacity: 0.6 }]} />
+          <View style={[styles.triSlice, { backgroundColor: '#138808' }]} />
+        </Animated.View>
+
+        {/* Loading bar */}
+        <Animated.View style={{ opacity: bottomOpacity, alignItems: 'center', marginTop: 40 }}>
+          <View style={styles.barTrack}>
+            <Animated.View style={[styles.barFill, { width: barWidth }]} />
+          </View>
+          <Text style={styles.loadingText}>Loading...</Text>
+        </Animated.View>
+
       </View>
 
-      {/* Bottom label */}
-      <Animated.Text style={[styles.madeIn, { opacity: taglineOpacity }]}>
+      {/* ── Fixed bottom label ── */}
+      <Animated.Text style={[styles.madeIn, { opacity: bottomOpacity }]}>
         🇮🇳 Made for India
       </Animated.Text>
     </View>
@@ -215,117 +143,133 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
 
-  bgTop: {
+  // Background blobs
+  blobTopRight: {
     position: 'absolute',
-    top: -80,
-    right: -80,
-    width: 280,
-    height: 280,
-    borderRadius: 140,
+    top: -100,
+    right: -100,
+    width: 300,
+    height: 300,
+    borderRadius: 150,
     backgroundColor: Colors.orange,
-    opacity: 0.08,
+    opacity: 0.09,
   },
-  bgBottom: {
+  blobBottomLeft: {
     position: 'absolute',
-    bottom: -100,
-    left: -60,
-    width: 320,
-    height: 320,
-    borderRadius: 160,
+    bottom: -120,
+    left: -80,
+    width: 340,
+    height: 340,
+    borderRadius: 170,
     backgroundColor: Colors.green,
     opacity: 0.1,
   },
 
+  // Corner brackets
   corner: {
     position: 'absolute',
-    width: 60,
-    height: 60,
-    borderColor: Colors.orange,
-    opacity: 0.3,
+    width: 56,
+    height: 56,
+    borderColor: 'rgba(255,255,255,0.15)',
   },
   cornerTL: {
-    top: 60,
-    left: 28,
+    top: 56,
+    left: 24,
     borderTopWidth: 2,
     borderLeftWidth: 2,
-    borderTopLeftRadius: 8,
+    borderTopLeftRadius: 10,
   },
   cornerBR: {
-    bottom: 80,
-    right: 28,
+    bottom: 72,
+    right: 24,
     borderBottomWidth: 2,
     borderRightWidth: 2,
-    borderBottomRightRadius: 8,
+    borderBottomRightRadius: 10,
   },
 
-  ring: {
-    position: 'absolute',
-    width: 200,
-    height: 200,
-    borderRadius: 100,
-    borderWidth: 1.5,
-    borderColor: Colors.orange,
-    opacity: 0.15,
-  },
-  ring2: {
-    width: 280,
-    height: 280,
-    borderRadius: 140,
-    opacity: 0.08,
+  // Single centered flex column — everything stacks cleanly
+  centerCol: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: '100%',
+    paddingHorizontal: 24,
   },
 
+  // Logo
   logoWrap: {
     alignItems: 'center',
     justifyContent: 'center',
   },
-  logoOuter: {
-    width: 110,
-    height: 110,
-    borderRadius: 32,
+  logoGlow: {
+    position: 'absolute',
+    width: 150,
+    height: 150,
+    borderRadius: 75,
+    backgroundColor: Colors.orange,
+    opacity: 0.15,
+  },
+  logoBox: {
+    width: 108,
+    height: 108,
+    borderRadius: 30,
     backgroundColor: Colors.orange,
     alignItems: 'center',
     justifyContent: 'center',
     shadowColor: Colors.orange,
-    shadowOffset: { width: 0, height: 12 },
-    shadowOpacity: 0.5,
+    shadowOffset: { width: 0, height: 10 },
+    shadowOpacity: 0.55,
     shadowRadius: 24,
-    elevation: 16,
+    elevation: 18,
   },
   logoInner: {
-    width: 80,
-    height: 80,
-    borderRadius: 22,
-    backgroundColor: 'rgba(255,255,255,0.15)',
+    width: 76,
+    height: 76,
+    borderRadius: 20,
+    backgroundColor: 'rgba(255,255,255,0.18)',
     alignItems: 'center',
     justifyContent: 'center',
   },
   logoEmoji: {
-    fontSize: 38,
+    fontSize: 36,
   },
 
+  // Brand
   brandName: {
-    fontSize: 38,
+    fontSize: 40,
     fontWeight: '800',
     color: Colors.white,
-    letterSpacing: 1,
-    fontFamily: 'System',
+    letterSpacing: 1.5,
   },
   brandAccent: {
     color: Colors.orangeMid,
   },
 
+  // Tagline
   tagline: {
     fontSize: 14,
-    color: 'rgba(255,255,255,0.55)',
+    color: 'rgba(255,255,255,0.5)',
     textAlign: 'center',
-    marginTop: 12,
+    marginTop: 10,
     lineHeight: 22,
-    letterSpacing: 0.3,
+    letterSpacing: 0.4,
   },
 
+  // Tricolor stripe
+  tricolor: {
+    flexDirection: 'row',
+    marginTop: 24,
+    borderRadius: 4,
+    overflow: 'hidden',
+    height: 3,
+    width: 64,
+  },
+  triSlice: {
+    flex: 1,
+  },
+
+  // Loading bar
   barTrack: {
-    marginTop: 56,
-    width: width * 0.5,
+    width: width * 0.44,
     height: 3,
     backgroundColor: 'rgba(255,255,255,0.1)',
     borderRadius: 10,
@@ -336,10 +280,18 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.orange,
     borderRadius: 10,
   },
+  loadingText: {
+    marginTop: 10,
+    fontSize: 11,
+    color: 'rgba(255,255,255,0.3)',
+    letterSpacing: 1,
+    textTransform: 'uppercase',
+  },
 
+  // Bottom
   madeIn: {
     position: 'absolute',
-    bottom: 44,
+    bottom: 40,
     fontSize: 12,
     color: 'rgba(255,255,255,0.35)',
     letterSpacing: 0.5,
