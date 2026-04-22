@@ -8,6 +8,7 @@ import {
   StatusBar,
   Dimensions,
 } from 'react-native';
+import { router } from 'expo-router';
 import Colors from '../../constants/colors';
 
 const { width } = Dimensions.get('window');
@@ -105,9 +106,9 @@ export default function HomeScreen() {
         {/* ── Stats row ── */}
         <View style={styles.statsRow}>
           {[
-            { label: 'Open',     num: '0',  color: Colors.orange, emoji: '🔴' },
-            { label: 'Progress', num: '0',  color: '#D4860A',     emoji: '🟡' },
-            { label: 'Resolved', num: '0', color: Colors.green,  emoji: '🟢' },
+            { label: 'Open',     num: '48',  color: Colors.orange, emoji: '🔴' },
+            { label: 'Progress', num: '12',  color: '#D4860A',     emoji: '🟡' },
+            { label: 'Resolved', num: '186', color: Colors.green,  emoji: '🟢' },
           ].map((s) => (
             <View key={s.label} style={styles.statCard}>
               <Text style={styles.statEmoji}>{s.emoji}</Text>
@@ -183,7 +184,7 @@ export default function HomeScreen() {
                     <Text style={styles.voteIcon}>👍</Text>
                     <Text style={styles.voteCount}>{issue.votes} upvotes</Text>
                   </View>
-                  <TouchableOpacity style={styles.viewBtn}>
+                  <TouchableOpacity style={styles.viewBtn} onPress={() => router.push(`/issue/${issue.id}`)}>
                     <Text style={styles.viewBtnText}>View →</Text>
                   </TouchableOpacity>
                 </View>
