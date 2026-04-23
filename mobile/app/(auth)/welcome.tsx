@@ -171,7 +171,7 @@ export default function WelcomeScreen() {
             {activeIndex === slides.length - 1 ? 'Get Started' : 'Next'}
           </Text>
           <Text style={styles.nextArrow}>
-            {activeIndex === slides.length - 1 ? '' : '→'}
+            {activeIndex === slides.length - 1 ? '' : ''}
           </Text>
         </TouchableOpacity>
 
