@@ -1,0 +1,47 @@
+version: '3.9'
+
+# ── Development override ──────────────────────────────────────────────────────
+# Run with: docker-compose -f docker-compose.yml -f docker-compose.dev.yml up
+# This overrides the production API service for local development
+# PostgreSQL and Redis run identically — only the API service changes
+
+networks:
+  civicseva-net:
+    driver: bridge
+
+services:
+  # Override only the API service for dev
+  api:
+    # In dev, build from source directly instead of the multi-stage production image
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: builder   # stops at the builder stage — includes devDependencies + ts-node
+
+    container_name: civicseva-api-dev
+
+    # Mount source code as a volume so changes reflect instantly without rebuild
+    volumes:
+      - .:/app
+      - /app/node_modules   # anonymous volume — prevents host node_modules overwriting container's
+
+    environment:
+      NODE_ENV: development
+      DATABASE_URL: postgresql://${POSTGRES_USER:-civicseva}:${POSTGRES_PASSWORD:-civicseva_secret}@postgres:5432/${POSTGRES_DB:-civicseva_db}
+      REDIS_URL: redis://redis:6379
+      PORT: 3000
+
+    # Use ts-node-dev for hot reload — restarts on any .ts file change
+    command: npx ts-node-dev --respawn --transpile-only src/server.ts
+
+    ports:
+      - '3000:3000'
+
+  # Keep postgres and redis identical to production
+  postgres:
+    ports:
+      - '5432:5432'
+
+  redis:
+    ports:
+      - '6379:6379'

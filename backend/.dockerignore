@@ -1,0 +1,38 @@
+# Dependencies — installed fresh inside the image
+node_modules
+
+# TypeScript output — rebuilt inside the image
+dist
+
+# Environment files — secrets must never go into the image
+.env
+.env.*
+!.env.example
+
+# Git and editor files
+.git
+.gitignore
+.vscode
+.idea
+
+# Test files — not needed in production image
+**/*.test.ts
+**/*.spec.ts
+coverage
+
+# Docker files themselves
+Dockerfile
+docker-compose.yml
+docker-compose.*.yml
+
+# OS noise
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# README and docs
+README.md
+docs/

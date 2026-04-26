@@ -1,0 +1,37 @@
+# ── Environment & Secrets ─────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ── Dependencies ──────────────────────────────────────────────────────────────
+node_modules/
+
+# ── TypeScript build output ───────────────────────────────────────────────────
+dist/
+build/
+
+# ── Prisma ────────────────────────────────────────────────────────────────────
+# Generated client is rebuilt on install — no need to commit
+prisma/generated/
+
+# ── Logs ──────────────────────────────────────────────────────────────────────
+logs/
+*.log
+npm-debug.log*
+
+# ── OS files ──────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── Editor ────────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── Testing ───────────────────────────────────────────────────────────────────
+coverage/
+
+# ── Docker ────────────────────────────────────────────────────────────────────
+# Docker files themselves are committed — only ignore local override files
+docker-compose.override.yml

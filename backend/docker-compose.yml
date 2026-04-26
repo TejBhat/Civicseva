@@ -1,0 +1,130 @@
+version: '3.9'
+
+# ── Networks ──────────────────────────────────────────────────────────────────
+# All services talk to each other on this private internal network
+# Nothing is exposed to the internet except what we explicitly map
+networks:
+  civicseva-net:
+    driver: bridge
+
+# ── Volumes ───────────────────────────────────────────────────────────────────
+# Named volumes persist data even when containers are stopped or rebuilt
+volumes:
+  postgres_data:   # PostgreSQL database files
+  redis_data:      # Redis AOF persistence
+
+# ── Services ──────────────────────────────────────────────────────────────────
+services:
+
+  # ── PostgreSQL ──────────────────────────────────────────────────────────────
+  postgres:
+    image: postgres:16-alpine
+    container_name: civicseva-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-civicseva}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-civicseva_secret}
+      POSTGRES_DB: ${POSTGRES_DB:-civicseva_db}
+
+    volumes:
+      # Persist database data across container restarts
+      - postgres_data:/var/lib/postgresql/data
+
+    ports:
+      # host:container — lets you connect with TablePlus/DBeaver from your machine
+      - '5432:5432'
+
+    networks:
+      - civicseva-net
+
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-civicseva} -d ${POSTGRES_DB:-civicseva_db}']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  # ── Redis ────────────────────────────────────────────────────────────────────
+  redis:
+    image: redis:7-alpine
+    container_name: civicseva-redis
+    restart: unless-stopped
+
+    # Enable AOF persistence so OTP data survives restarts
+    command: redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy allkeys-lru
+
+    volumes:
+      - redis_data:/data
+
+    ports:
+      # host:container — lets you connect with RedisInsight from your machine
+      - '6379:6379'
+
+    networks:
+      - civicseva-net
+
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── API (Node.js + Express) ──────────────────────────────────────────────────
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      # Use the production runner stage
+      target: runner
+
+    container_name: civicseva-api
+    restart: unless-stopped
+
+    # API won't start until both postgres AND redis pass their health checks
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+    environment:
+      NODE_ENV: production
+
+      # Database — uses the service name 'postgres' as the hostname inside Docker
+      DATABASE_URL: postgresql://${POSTGRES_USER:-civicseva}:${POSTGRES_PASSWORD:-civicseva_secret}@postgres:5432/${POSTGRES_DB:-civicseva_db}
+
+      # Redis — uses service name 'redis' as the hostname
+      REDIS_URL: redis://redis:6379
+
+      # JWT secrets — override in .env, never commit real values
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:-change_me_in_production}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:-change_me_in_production}
+      JWT_ACCESS_EXPIRES_IN: 15m
+      JWT_REFRESH_EXPIRES_IN: 7d
+
+      # Third-party keys — set in .env
+      MSG91_API_KEY: ${MSG91_API_KEY}
+      MSG91_TEMPLATE_ID: ${MSG91_TEMPLATE_ID}
+      FIREBASE_PROJECT_ID: ${FIREBASE_PROJECT_ID}
+      FIREBASE_PRIVATE_KEY: ${FIREBASE_PRIVATE_KEY}
+      FIREBASE_CLIENT_EMAIL: ${FIREBASE_CLIENT_EMAIL}
+      CLOUDINARY_CLOUD_NAME: ${CLOUDINARY_CLOUD_NAME}
+      CLOUDINARY_API_KEY: ${CLOUDINARY_API_KEY}
+      CLOUDINARY_API_SECRET: ${CLOUDINARY_API_SECRET}
+
+      PORT: 3000
+
+    ports:
+      # Expose API on port 3000 to your machine
+      - '3000:3000'
+
+    networks:
+      - civicseva-net
+
+    healthcheck:
+      test: ['CMD-SHELL', 'wget -qO- http://localhost:3000/health || exit 1']
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
