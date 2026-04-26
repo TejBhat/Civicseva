@@ -9,14 +9,7 @@ export default function RootLayout() {
         <Stack.Screen name="(auth)" />
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="issue/[id]" />
-        <Stack.Screen name="profile/edit-profile" />
-        <Stack.Screen name="profile/saved-locations" />
-        <Stack.Screen name="profile/language" />
-        <Stack.Screen name="profile/how-it-works" />
-        <Stack.Screen name="profile/contact" />
-        <Stack.Screen name="profile/report-bug" />
-        <Stack.Screen name="profile/terms" />
-        <Stack.Screen name="profile/privacy" />
+        <Stack.Screen name="profile" />
       </Stack>
     </>
   );
