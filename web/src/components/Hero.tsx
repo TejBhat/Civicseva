@@ -25,15 +25,15 @@ export default function Hero() {
         </div>
         <div className={styles.heroStats}>
           <div className={styles.stat}>
-            <span className={styles.statNum}>2,400+</span>
+            <span className={styles.statNum}>0</span>
             <span className={styles.statLabel}>Issues Reported</span>
           </div>
           <div className={styles.stat}>
-            <span className={styles.statNum}>78%</span>
+            <span className={styles.statNum}>0</span>
             <span className={styles.statLabel}>Resolution Rate</span>
           </div>
           <div className={styles.stat}>
-            <span className={styles.statNum}>12</span>
+            <span className={styles.statNum}>0</span>
             <span className={styles.statLabel}>Cities Active</span>
           </div>
         </div>
